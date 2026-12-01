@@ -2,6 +2,9 @@ export interface Project {
   id: string;
   name: string;
   tagline: string;
+  /** Page title, kept under ~38 chars so it stays under 60 with the " | name" suffix */
+  seoTitle: string;
+  /** Also the meta description: keep it 110-160 chars */
   description: string;
   techStack: string[];
   highlights: string[];
@@ -26,6 +29,7 @@ export const projects: Project[] = [
     id: "qbit-cms",
     name: "Qbit CMS",
     tagline: "IoT device management platform for ~20,000 smart street lights",
+    seoTitle: "Qbit CMS: IoT Platform for 20k Lights",
     description:
       "A backend-heavy IoT platform for real-time monitoring and remote control of ~20,000 IoT-enabled smart street-lighting devices.",
     techStack: ["TypeScript", "NestJS", "MongoDB", "MQTT", "Next.js"],
@@ -70,8 +74,9 @@ export const projects: Project[] = [
     id: "zenabook",
     name: "Zenabook",
     tagline: "AI-powered multi-tenant accounting SaaS platform",
+    seoTitle: "Zenabook: AI Accounting SaaS",
     description:
-      "A multi-tenant SaaS accounting platform that lets accounting firms onboard clients and manage their accounting through staff-based workflows, assisted by an AI service.",
+      "A multi-tenant SaaS accounting platform where accounting firms onboard clients and run their books through staff workflows, assisted by an AI service.",
     techStack: ["Python", "FastAPI", "LangGraph", "RabbitMQ", "React", "PostgreSQL"],
     highlights: [
       "Building FastAPI services backed by PostgreSQL for client onboarding, staff management, and accounting operations",
@@ -90,6 +95,7 @@ export const projects: Project[] = [
     id: "neutron",
     name: "Neutron",
     tagline: "Healthcare coordination platform for insurance and diagnostics",
+    seoTitle: "Neutron: Healthcare Coordination",
     description:
       "A healthcare intermediary platform connecting insurers, corporates, and diagnostic service providers across five role-based portals.",
     techStack: ["TypeScript", "React", "Express.js", "MongoDB"],
@@ -112,8 +118,9 @@ export const projects: Project[] = [
     id: "oopchar",
     name: "Oopchar",
     tagline: "Multi-tenant healthcare platform for clinics and hospitals",
+    seoTitle: "Oopchar: Multi-Tenant Healthcare",
     description:
-      "A multi-tenant healthcare platform supporting patients, clinics, hospitals, laboratories, and staff.",
+      "A multi-tenant healthcare platform for patients, clinics, hospitals, laboratories and staff, built as seven backend services behind an API gateway.",
     techStack: ["TypeScript", "Node.js", "Express.js", "MongoDB", "PostgreSQL"],
     highlights: [
       "Sole backend developer: designed a microservices architecture of 7 backend services behind a centralized API Gateway",
@@ -152,6 +159,7 @@ export const projects: Project[] = [
     id: "xcare",
     name: "Xcare",
     tagline: "Live healthcare product used by 10–15 clinics",
+    seoTitle: "Xcare: Healthcare Platform for Clinics",
     description:
       "A live healthcare product with backend services and a cross-platform Electron desktop app, used by 10–15 clinics serving roughly 5,000 patients each.",
     techStack: [
@@ -197,8 +205,9 @@ export const projects: Project[] = [
     id: "dmms",
     name: "DMMS",
     tagline: "Full-stack asset management system with lifecycle tracking",
+    seoTitle: "DMMS: Asset Management System",
     description:
-      "A full-stack asset management system tracking assets, maintenance schedules, warranties, and lifecycle events.",
+      "A full-stack asset management system that tracks assets, maintenance schedules, warranties and lifecycle events, with role-based access per site.",
     techStack: ["TypeScript", "Next.js", "MongoDB"],
     highlights: [
       "Designed and built asset tracking across maintenance schedules, warranties, and lifecycle events",

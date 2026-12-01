@@ -19,7 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = publishedPosts.find((p) => p.slug === slug);
   if (!post) return {};
   return {
-    title: post.title,
+    // Post titles are long enough on their own; skip the " | name" suffix.
+    title: { absolute: post.title },
     description: post.summary,
     alternates: { canonical: `/writing/${post.slug}` },
     openGraph: {

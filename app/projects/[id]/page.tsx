@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const project = projects.find((p) => p.id === id);
   if (!project) return {};
-  const title = `${project.name}: ${project.tagline}`;
+  const title = project.seoTitle;
   const url = `/projects/${project.id}`;
   return {
     title,
