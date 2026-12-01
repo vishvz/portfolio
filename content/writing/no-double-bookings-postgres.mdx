@@ -1,0 +1,51 @@
+{/*
+  DRAFT. Not published until `published: true` in content/writing/index.ts.
+  Facts used: Oopchar, multi-tenant (patients, clinics, hospitals, labs, staff), sole backend
+  developer, 7 services behind an API Gateway, tenant- and clinic-level isolation,
+  safeguards against overbooking and concurrent booking conflicts, PostgreSQL transactions
+  across appointments, clinical interactions, invoicing and billing.
+  Everything marked TODO needs your real details.
+*/}
+
+Oopchar is a multi-tenant healthcare platform: patients, clinics, hospitals, laboratories and their staff all share it. I was its sole backend developer, and the part I worried about most was simple to describe: one slot, one patient.
+
+## The race
+
+Two people open the same doctor's calendar. Both see 10:30 free. Both press Book within the same few milliseconds. A naive flow checks "is the slot free?" and then inserts the booking, and both requests pass the check before either one writes. The clinic now has two patients at 10:30.
+
+Testing by hand almost never shows this. Real traffic does.
+
+## The safeguard
+
+{/* TODO: which approach did you use? Pick yours and explain it; delete the rest.
+    - Row lock: SELECT ... FOR UPDATE on the slot row inside the transaction, so the
+      second request waits and then sees the slot taken.
+    - Unique constraint: a unique index on (doctor_id, slot_start) so the database
+      rejects the second insert, and the API turns that error into "slot just taken".
+    - Exclusion constraint: for variable-length appointments, an EXCLUDE USING gist
+      constraint on overlapping time ranges.
+    - Serializable isolation with retry. */}
+
+{/* TODO: how did "dynamic" scheduling (from the resume) change this? e.g. slot
+    lengths per doctor or clinic, breaks, capacity above one? */}
+
+## One transaction, four tables
+
+A booking is never just a booking. It touches the appointment, the clinical interaction it opens, and the invoicing and billing that follow. Those writes run in one PostgreSQL transaction: they all commit, or none of them do. No paid invoice points at an appointment that never existed.
+
+{/* TODO: anything that had to happen outside the transaction (notifications, other
+    services behind the gateway)? How did you keep those consistent? e.g. publish
+    after commit, an outbox table, retries. */}
+
+## Tenants that never see each other
+
+Every query is scoped to a tenant and a clinic. {/* TODO: how was isolation enforced?
+    tenant_id on every table with checks in a shared data layer, row-level security,
+    separate schemas, separate databases? */}
+
+## What I'd tell someone building booking
+
+{/* TODO: two or three lessons in your own words. Examples to react to:
+    - Let the database enforce the invariant; app-level checks race.
+    - Turn the conflict error into a friendly "that slot was just taken".
+    - Write a test that fires two bookings at once. */}

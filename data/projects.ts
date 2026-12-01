@@ -6,13 +6,19 @@ export interface Project {
   techStack: string[];
   highlights: string[];
   type: "healthcare" | "iot" | "enterprise";
-  order: number;
+  /** Headline number shown big on the card */
+  metric?: { value: string; label: string };
+  /** Architecture as a left-to-right flow; `twoWay` makes the arrow into this step two-way */
+  flow: { label: string; note?: string; twoWay?: boolean }[];
+  /** What the flow can't show */
+  flowNote?: string;
+  /** Problems worth a paragraph on the case-study page */
+  challenges?: { title: string; body: string }[];
 }
 
 export interface SkillGroup {
   label: string;
   items: string[];
-  order: number;
 }
 
 export const projects: Project[] = [
@@ -31,7 +37,34 @@ export const projects: Project[] = [
       "Optimized MongoDB schemas and indexes, cutting global dashboard API response from ~20s to under 2s",
     ],
     type: "iot",
-    order: 1,
+    metric: { value: "50M", label: "MQTT messages / day" },
+    flow: [
+      { label: "~20,000 street lights" },
+      { label: "MQTT", twoWay: true },
+      { label: "NestJS ingest", note: "validate · dedupe · alarms" },
+      { label: "MongoDB" },
+      { label: "Next.js dashboard" },
+    ],
+    flowNote:
+      "Commands go back down the same path to the devices and are tracked until each device acknowledges them.",
+    challenges: [
+      {
+        title: "Telemetry that arrives late or twice",
+        body: "At ~50 million messages a day, some readings show up late and some show up more than once. The ingest layer validates every payload and deduplicates delayed or repeated messages before they are stored, so the dashboard and the alarms count each reading once.",
+      },
+      {
+        title: "Knowing a command actually ran",
+        body: "Switching a street light from a dashboard is only useful if the operator knows it happened. Every command is tracked from the moment it is sent until the device acknowledges it, so its status is visible instead of assumed.",
+      },
+      {
+        title: "Alarms evaluated on the server",
+        body: "Power failures, communication loss and threshold breaches are evaluated server-side as telemetry comes in, with one set of rules applied to every device.",
+      },
+      {
+        title: "A dashboard that took 20 seconds",
+        body: "Global dashboard queries, filtered across the whole fleet, took around 20 seconds. Reworking the MongoDB schemas and indexes and tuning the dashboard APIs brought fully filtered results back in under 2 seconds.",
+      },
+    ],
   },
   {
     id: "zenabook",
@@ -46,7 +79,12 @@ export const projects: Project[] = [
       "Using RabbitMQ for asynchronous, event-driven communication between the backend and AI services",
     ],
     type: "enterprise",
-    order: 2,
+    flow: [
+      { label: "React app" },
+      { label: "FastAPI services", note: "on PostgreSQL" },
+      { label: "RabbitMQ", twoWay: true },
+      { label: "LangGraph AI service", note: "categorize · extract · draft", twoWay: true },
+    ],
   },
   {
     id: "neutron",
@@ -62,7 +100,13 @@ export const projects: Project[] = [
       "Handled ID-proof attachment, image processing, face-match snapshots, PDF stamping, and document merging",
     ],
     type: "healthcare",
-    order: 3,
+    metric: { value: "1,000", label: "appointments / day" },
+    flow: [
+      { label: "5 role-based portals", note: "insurers · corporates · providers" },
+      { label: "Express API", note: "appointment lifecycle" },
+      { label: "Document pipeline", note: "ID proof · face match · PDF" },
+      { label: "MongoDB" },
+    ],
   },
   {
     id: "oopchar",
@@ -72,13 +116,37 @@ export const projects: Project[] = [
       "A multi-tenant healthcare platform supporting patients, clinics, hospitals, laboratories, and staff.",
     techStack: ["TypeScript", "Node.js", "Express.js", "MongoDB", "PostgreSQL"],
     highlights: [
-      "Designed a microservices architecture of 7 backend services behind a centralized API Gateway",
+      "Sole backend developer: designed a microservices architecture of 7 backend services behind a centralized API Gateway",
       "Enforced tenant- and clinic-level data isolation",
       "Built dynamic appointment scheduling with safeguards against overbooking and concurrent booking conflicts",
       "Used PostgreSQL transactions to guarantee consistency across appointments, clinical interactions, invoicing, and billing",
     ],
     type: "healthcare",
-    order: 4,
+    metric: { value: "7", label: "backend services" },
+    flow: [
+      { label: "Patients, clinics, labs, staff" },
+      { label: "API Gateway" },
+      { label: "7 backend services", note: "tenant + clinic isolation" },
+      { label: "PostgreSQL + MongoDB", note: "transactions" },
+    ],
+    challenges: [
+      {
+        title: "Tenants that never see each other",
+        body: "Hospitals, clinics and labs share one platform, so data is isolated at both the tenant and the clinic level. A clinic reaches its own patients and records, and nothing else.",
+      },
+      {
+        title: "Seven services, one front door",
+        body: "As the sole backend developer, I split the platform into seven backend services coordinated through a centralized API Gateway, so clients talk to one entry point while each service owns its own part of the domain.",
+      },
+      {
+        title: "No double bookings",
+        body: "Two people can try to book the same slot at the same moment. Scheduling is built with safeguards against overbooking and concurrent booking conflicts, so only one of those requests can win.",
+      },
+      {
+        title: "Records and money that agree",
+        body: "An appointment touches clinical interactions, invoicing and billing. PostgreSQL transactions keep those writes together: they all succeed, or none of them do.",
+      },
+    ],
   },
   {
     id: "xcare",
@@ -101,7 +169,29 @@ export const projects: Project[] = [
       "Integrated Google Calendar via OAuth with bi-directional sync to auto-block appointment slots",
     ],
     type: "healthcare",
-    order: 5,
+    metric: { value: "10–15", label: "clinics live" },
+    flow: [
+      { label: "Patient SMS" },
+      { label: "Twilio Conversations", twoWay: true },
+      { label: "Node.js backend", twoWay: true },
+      { label: "Electron desktop app", note: "in each clinic", twoWay: true },
+    ],
+    flowNote:
+      "Google Calendar syncs both ways with the backend over OAuth, and the desktop app updates itself from backend-controlled GitHub releases.",
+    challenges: [
+      {
+        title: "Updating software that lives in clinics",
+        body: "A desktop app installed in 10–15 clinics has to stay current without anyone reinstalling it. The app auto-updates from GitHub releases, and the backend controls which release each install receives.",
+      },
+      {
+        title: "Chat on one side, SMS on the other",
+        body: "Clinic staff chat from the desktop app while patients simply get and reply to text messages. Twilio Conversations bridges the two, and SMS usage is billed per clinic.",
+      },
+      {
+        title: "Calendars that stay in sync",
+        body: "Google Calendar is connected over OAuth with two-way sync, so an event in a doctor's external calendar automatically blocks the matching appointment slots.",
+      },
+    ],
   },
   {
     id: "dmms",
@@ -116,14 +206,38 @@ export const projects: Project[] = [
       "Implemented custom approval workflows for sensitive asset actions",
     ],
     type: "enterprise",
-    order: 6,
+    flow: [
+      { label: "Next.js app" },
+      { label: "RBAC + approvals", note: "sensitive asset actions" },
+      { label: "MongoDB", note: "segregated per site" },
+    ],
   },
 ];
 
+export const experience = [
+  {
+    role: "Software Developer",
+    org: "Netpair Infotech",
+    place: "Ahmedabad, Gujarat",
+    period: "Dec 2022 – Present",
+    points: [
+      "Build and maintain production web apps in TypeScript, NestJS, Next.js and React across multiple client domains.",
+      "Design REST APIs over MongoDB and PostgreSQL, and run services on AWS EC2, S3 and RDS.",
+      "Cut response times on key queries from ~4–5 s to under 500 ms by tuning backend services and database queries.",
+    ],
+  },
+];
+
+export const education = {
+  degree: "B.E. in Computer Science Engineering",
+  org: "Government Engineering College, Modasa",
+  period: "2018 – 2022",
+};
+
+// Rendered in array order.
 export const skillGroups: SkillGroup[] = [
   {
     label: "Backend",
-    order: 1,
     items: [
       "Node.js",
       "NestJS",
@@ -133,26 +247,24 @@ export const skillGroups: SkillGroup[] = [
       "Microservices",
       "RabbitMQ",
       "MQTT",
+      "LangGraph",
     ],
   },
   {
+    label: "Frontend",
+    items: ["React", "Next.js", "Electron", "Tailwind CSS"],
+  },
+  {
     label: "Languages",
-    order: 3,
     items: ["TypeScript", "JavaScript", "Python", "SQL"],
   },
   {
     label: "Databases",
-    order: 4,
     items: ["PostgreSQL", "MongoDB", "DynamoDB", "MySQL", "Redis"],
   },
   {
-    label: "Frontend",
-    order: 2,
-    items: ["React", "Next.js", "Electron", "Tailwind CSS"],
-  },
-  {
     label: "Cloud & DevOps",
-    order: 5,
+    // Text in parentheses renders as a muted second line.
     items: [
       "AWS (EC2, S3, RDS, Lambda, SQS, SES, CloudWatch)",
       "GCP",
@@ -162,13 +274,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    label: "AI / LLM",
-    order: 6,
-    items: ["LangGraph"],
-  },
-  {
     label: "Integrations",
-    order: 7,
     items: [
       "Razorpay",
       "PhonePe",
@@ -185,6 +291,13 @@ export const siteConfig = {
   title: "Full-Stack Software Engineer",
   tagline:
     "Building reliable, end-to-end systems for healthcare, IoT, and enterprise applications",
+  intro:
+    "I build the backends behind healthcare and IoT products: telemetry pipelines, multi-tenant data isolation, and booking systems that don't double-book.",
+  proof: [
+    { value: "~20,000", label: "IoT devices managed" },
+    { value: "~50M", label: "MQTT messages a day" },
+    { value: "20s → 2s", label: "dashboard API response" },
+  ],
   location: "Ahmedabad, India",
   email: "vishvz2495@gmail.com",
   linkedin: "https://linkedin.com/in/vishvz",

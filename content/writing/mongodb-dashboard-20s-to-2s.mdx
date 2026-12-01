@@ -1,0 +1,62 @@
+Qbit CMS watches about 20,000 smart street lights. Every light reports in over MQTT, and the platform takes in around 50 million messages a day. The people running the network live in one screen: a global dashboard that shows the whole fleet, narrowed down by whatever filters they need right now.
+
+That screen took about 20 seconds to answer. Every time someone changed a filter, they waited again.
+
+## Why it was slow
+
+Two things were working against us, and they made each other worse.
+
+**The filter attributes lived somewhere else.** The data model was cleanly normalized. A device document held the device, and the attributes people filtered on were kept in their own collections. That is a reasonable way to store things. It is a poor way to read them when a single dashboard request has to filter 20,000 devices on several of those attributes at once. Every filtered query had to reach across collections before it could decide which devices matched.
+
+**The compound indexes weren't being used.** We had compound indexes, and on paper they covered the filters. In practice the queries weren't hitting them.
+
+## Finding it with explain()
+
+I stopped guessing and ran the dashboard's real queries through `explain()`. It showed what MongoDB actually did, not what we assumed: the indexes we were counting on weren't used for the filter queries.
+
+The reason was the index prefix. The dashboard filters are dynamic: an operator can combine them in any order, and leave most of them empty. A compound index only helps a query that uses its fields from the left, starting with the first one. When the leading field wasn't part of the filter, the index couldn't serve the query.
+
+```js
+// A compound index on three fields
+db.devices.createIndex({ a: 1, b: 1, c: 1 })
+
+// Can use the index: the filter starts at the left of it
+db.devices.find({ a: 1 })
+db.devices.find({ a: 1, b: 2 })
+
+// Can't use it well: the leading field is missing
+db.devices.find({ b: 2 })
+db.devices.find({ b: 2, c: 3 })
+```
+
+With filters that people combine freely, plenty of real requests looked like the bottom two.
+
+## Bringing the filter attributes home
+
+The first fix was in the data model. I denormalized the attributes the global filters use onto the device documents themselves. A filtered dashboard query now reads one collection and decides on the spot which devices match, instead of reaching into other collections first.
+
+Denormalizing has a cost: the same value now lives in two places and has to be kept in step. For attributes that change rarely and get filtered constantly, that trade is worth making.
+
+## Indexes that match the filters people use
+
+With every filter field on the same document, indexes could finally do their job, as long as they matched the queries. Instead of one big compound index that only helps when a request happens to start with its first field, I built indexes around the filter combinations people actually use, and checked each one with `explain()` until the dashboard's queries used them.
+
+## Sending less
+
+Once the queries were fast, the next cost was everything around them. Three changes in the dashboard API helped:
+
+- **Projection.** The API returns only the fields the dashboard shows, not whole device documents.
+- **Pagination.** The device list comes back a page at a time instead of the whole fleet in one response.
+- **Parallel counts.** The summary numbers at the top of the dashboard are computed in parallel instead of one after another.
+
+## The result
+
+Fully filtered dashboard results now come back in under 2 seconds, down from about 20.
+
+The number matters less than what it changed. When every filter costs 20 seconds, people stop filtering: they pick a view and live with it. At under 2 seconds the filters became usable. Operators could narrow the fleet down, change their mind, and try again without waiting.
+
+## What I'd tell someone facing the same thing
+
+- **Model for the read.** Normalized data is easy to write and keep consistent, but a screen that filters thousands of records needs those fields on the documents it reads. Denormalize what the filters need.
+- **Index the real filter combinations.** With dynamic filters, one big compound index won't match every prefix. Look at the combinations people actually use, index those, and confirm with `explain()`.
+- **Send less data.** Projection and pagination are cheap wins once the query itself is fast.

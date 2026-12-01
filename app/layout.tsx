@@ -1,7 +1,13 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import SkipToContent from "@/components/SkipToContent";
+import TrackClicks from "@/components/TrackClicks";
+import { siteUrl, siteDescription } from "@/lib/site";
+import { publishedPosts } from "@/content/writing";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,7 +20,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://vishvajeet.dev";
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+});
+
+export const viewport: Viewport = {
+  themeColor: "#0B0D10",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -26,33 +40,16 @@ export const metadata: Metadata = {
     icon: "/favicon.svg",
     apple: "/favicon.svg",
   },
-  description:
-    "Full-stack software engineer building reliable web apps for healthcare, IoT & enterprise. MERN stack, Next.js, NestJS, PostgreSQL.",
+  description: siteDescription,
+  applicationName: "Vishvajeetsinh Zala",
+  manifest: "/manifest.json",
   keywords: [
     "Vishvajeetsinh Zala",
     "Vishvajeet Zala",
-    "Vishvajeet",
     "vishvz",
-    "Full-Stack Developer",
     "Full-Stack Engineer",
     "MERN Stack Developer",
     "Backend Engineer",
-    "React",
-    "Next.js",
-    "Node.js",
-    "NestJS",
-    "Express.js",
-    "TypeScript",
-    "JavaScript",
-    "MongoDB",
-    "PostgreSQL",
-    "Redis",
-    "Microservices",
-    "REST API",
-    "Healthcare Software",
-    "IoT Systems",
-    "Enterprise Applications",
-    "Software Engineer India",
     "Ahmedabad Developer",
   ],
   authors: [{ name: "Vishvajeetsinh Zala", url: siteUrl }],
@@ -60,30 +57,23 @@ export const metadata: Metadata = {
   publisher: "Vishvajeetsinh Zala",
   alternates: {
     canonical: "/",
+    // RSS link only once there is something in the feed.
+    ...(publishedPosts.length && {
+      types: { "application/rss+xml": [{ url: "/feed.xml", title: "Writing" }] },
+    }),
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteUrl,
+    url: "/",
     title: "Vishvajeetsinh Zala | Full-Stack Software Engineer",
-    description:
-      "Vishvajeetsinh Zala - Full-stack software engineer building reliable systems for healthcare, IoT, and enterprise applications.",
+    description: siteDescription,
     siteName: "Vishvajeetsinh Zala Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Vishvajeet - Full-Stack Software Engineer",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Vishvajeetsinh Zala | Full-Stack Software Engineer",
-    description:
-      "Vishvajeetsinh Zala - Full-stack software engineer building reliable systems for healthcare, IoT, and enterprise applications.",
-    images: ["/og-image.png"],
+    description: siteDescription,
   },
   robots: {
     index: true,
@@ -110,9 +100,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} antialiased`}
       >
+        <SkipToContent />
+        <Header />
         {children}
+        <Footer />
+        <TrackClicks />
         <Analytics />
         <SpeedInsights />
       </body>

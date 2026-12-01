@@ -1,74 +1,72 @@
 import { siteConfig } from '@/data/projects';
+import CopyButton from './CopyButton';
 import ShareButton from './ShareButton';
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-24 lg:py-32 px-6 lg:px-12 bg-[#12141A]">
+    <section id="contact" className="py-24 lg:py-40 px-6 lg:px-12 bg-surface">
       <div className="max-w-6xl mx-auto">
-        {/* Two-column layout on desktop */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
-          {/* Section label - left column on desktop */}
-          <div className="lg:col-span-3">
-            <h2 className="text-sm text-[#C7B9A6] font-medium tracking-wide uppercase lg:sticky lg:top-24">
-              Contact
-            </h2>
-          </div>
+        <p className="text-sm text-accent font-medium tracking-wide uppercase mb-6">Contact</p>
+        <h2 className="font-display text-4xl sm:text-5xl lg:text-7xl font-semibold tracking-tight text-fg leading-[1.05] mb-8 max-w-4xl">
+          Have a system that has to stay up? Let&apos;s talk.
+        </h2>
 
-          {/* Content - right column on desktop */}
-          <div className="lg:col-span-9">
-            {/* Heading */}
-            <p className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#EDEDED] mb-6">
-              Let&apos;s work together
-            </p>
+        <p className="text-fg-2 text-lg mb-10 max-w-xl">
+          I&apos;m open to full-stack engineering roles, consulting work, and hard technical
+          problems.
+        </p>
 
-            <p className="text-[#A1A1A6] text-lg mb-10 max-w-xl">
-              I&apos;m open to discussing full-stack engineering roles, consulting opportunities,
-              or interesting technical challenges.
-            </p>
+        {/* Email shown as text: not every visitor has a mail client set up */}
+        <div className="flex flex-wrap items-center gap-3 mb-10">
+          <a
+            href={`mailto:${siteConfig.email}`}
+            data-track="email_click"
+            className="font-mono text-lg sm:text-2xl text-fg underline decoration-line underline-offset-8 hover:decoration-accent transition-colors break-all"
+          >
+            {siteConfig.email}
+          </a>
+          <CopyButton value={siteConfig.email} label="Copy email" track="email_copy" />
+        </div>
 
-            {/* Links - horizontal on desktop */}
-            <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 mb-12">
-              {/* Resume */}
-              <a
-                href={siteConfig.resumePath}
-                download
-                className="inline-flex items-center justify-center px-8 py-4 bg-[#EDEDED] text-[#0B0D10] font-medium hover:bg-[#D4D4D4] transition-colors"
-              >
-                Download Resume
-              </a>
-
-              {/* Email */}
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="inline-flex items-center justify-center px-8 py-4 border border-[#2A2D35] text-[#EDEDED] font-medium hover:border-[#C7B9A6] hover:text-[#C7B9A6] transition-colors"
-              >
-                Email Me
-              </a>
-            </div>
-
-            {/* Social links */}
-            <div className="flex gap-8 text-sm">
-              <a
-                href={siteConfig.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#6B6B70] hover:text-[#EDEDED] transition-colors"
-              >
-                LinkedIn
-              </a>
-              <a
-                href={siteConfig.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#6B6B70] hover:text-[#EDEDED] transition-colors"
-              >
-                GitHub
-              </a>
-              <ShareButton
-                title="Vishvajeetsinh Zala | Software Engineer"
-                text="Full-Stack Software Engineer portfolio"
-              />
-            </div>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+          <a
+            href={siteConfig.resumePath}
+            target="_blank"
+            rel="noopener"
+            data-track="resume_view"
+            className="press inline-flex items-center justify-center px-8 py-4 bg-fg text-bg font-medium hover:bg-[#D4D4D4]"
+          >
+            View resume
+          </a>
+          <div className="flex flex-wrap gap-x-8 text-sm">
+            <a
+              href={siteConfig.resumePath}
+              download
+              data-track="resume_download"
+              className="inline-flex items-center min-h-11 text-muted hover:text-fg transition-colors"
+            >
+              Download PDF
+            </a>
+            <a
+              href={siteConfig.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center min-h-11 text-muted hover:text-fg transition-colors"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={siteConfig.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center min-h-11 text-muted hover:text-fg transition-colors"
+            >
+              GitHub
+            </a>
+            <ShareButton
+              title="Vishvajeetsinh Zala | Full-Stack Software Engineer"
+              text="Full-Stack Software Engineer portfolio"
+            />
           </div>
         </div>
       </div>

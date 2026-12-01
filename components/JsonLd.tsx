@@ -1,85 +1,65 @@
-import { siteConfig, skillGroups } from "@/data/projects";
+import { siteConfig, skillGroups, experience } from '@/data/projects';
+import { siteUrl, personId, siteDescription, contentUpdated } from '@/lib/site';
 
+/** Renders one or more schema.org objects as a JSON-LD script. */
+export function JsonLdScript({ data }: { data: object | object[] }) {
+  return (
+    <script
+      type="application/ld+json"
+      // `<` escaped so content can never close the script tag.
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\u003c') }}
+    />
+  );
+}
+
+/** Home page: Person, WebSite and ProfilePage. */
 export default function JsonLd() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://vishvajeet.dev";
-  const skills = skillGroups.map((group) => group?.items ?? []).flat();
-  const personSchema = {
-    "@context": "https://schema.org",
-    "@type": "Person",
+  const person = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': personId,
     name: siteConfig.name,
-    alternateName: ["Vishvajeet", "Vishvajeet Zala", "vishvz", "Vishvajeetsinh"],
+    alternateName: ['Vishvajeet', 'Vishvajeet Zala', 'vishvz', 'Vishvajeetsinh'],
     url: siteUrl,
+    email: `mailto:${siteConfig.email}`,
     jobTitle: siteConfig.title,
     description: siteConfig.tagline,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Ahmedabad",
-      addressCountry: "India",
-    },
+    worksFor: { '@type': 'Organization', name: experience[0].org },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Government Engineering College, Modasa' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressCountry: 'IN' },
     sameAs: [siteConfig.github, siteConfig.linkedin],
     knowsAbout: [
-      ...skills,
-      "Backend Development",
-      "Healthcare Software",
-      "IoT Systems",
-      "Enterprise Systems",
-      "Full-Stack Development",
-      "MERN Stack",
-      "Frontend Development",
-      "Backend Development",
-      "Database Management",
-      "API Development",
-      "Web Development",
-      "Mobile Development",
-      "DevOps",
-      "Cloud Computing",
-      "Software Development",
-      "Software Engineering",
-      "Software Architecture",
-      "Software Design",
-      "Software Development Process",
-      "Software Development Lifecycle",
-      "Software Development Methodology",
-      "Software Development Tools",
-      "Software Development Technologies",
+      ...skillGroups.flatMap((g) => g.items.map((i) => i.split(' (')[0])),
+      'Backend Development',
+      'Full-Stack Development',
+      'Healthcare Software',
+      'IoT Systems',
     ],
   };
 
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Vishvajeetsinh Zala Portfolio",
-    url: siteUrl,
-    description:
-      "Vishvajeetsinh Zala - Full-stack software engineer building reliable systems for healthcare, IoT, and enterprise applications.",
-    author: {
-      "@type": "Person",
-      name: siteConfig.name,
-    },
-  };
-
-  const profilePageSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    mainEntity: personSchema,
-    dateCreated: "2024-01-01T00:00:00Z",
-    dateModified: new Date().toISOString(),
-  };
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageSchema) }}
-      />
-    </>
+    <JsonLdScript
+      data={[
+        person,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          '@id': `${siteUrl}/#website`,
+          name: `${siteConfig.name} Portfolio`,
+          url: siteUrl,
+          description: siteDescription,
+          author: { '@id': personId },
+          inLanguage: 'en',
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          url: siteUrl,
+          mainEntity: { '@id': personId },
+          dateCreated: '2024-01-01',
+          dateModified: contentUpdated,
+        },
+      ]}
+    />
   );
 }

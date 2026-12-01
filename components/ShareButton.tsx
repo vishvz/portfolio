@@ -36,9 +36,9 @@ export default function ShareButton({ title, text }: ShareButtonProps) {
     <button
       type="button"
       onClick={handleShare}
-      className="text-[#6B6B70] hover:text-[#EDEDED] transition-colors"
+      className="min-h-11 text-muted hover:text-fg transition-colors"
     >
-      {copied ? "Link copied" : "Share"}
+      <span aria-live="polite">{copied ? "Link copied" : "Share"}</span>
     </button>
   );
 }
