@@ -13,7 +13,7 @@ export const siteUrl = (
 export const absoluteUrl = (path = '/') => `${siteUrl}${path === '/' ? '' : path}`;
 
 /** Bump when page content changes; used by the sitemap and structured data. */
-export const contentUpdated = '2026-12-01';
+export const contentUpdated = '2026-12-02';
 
 export const siteDescription =
   'Full-stack software engineer building reliable systems for healthcare, IoT and enterprise: MERN stack, Next.js, NestJS, PostgreSQL.';

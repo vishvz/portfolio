@@ -16,7 +16,7 @@ export interface Project {
   /** What the flow can't show */
   flowNote?: string;
   /** Problems worth a paragraph on the case-study page */
-  challenges?: { title: string; body: string }[];
+  challenges?: { title: string; body: string; /** Optional link to a longer write-up */ href?: string }[];
 }
 
 export interface SkillGroup {
@@ -66,7 +66,8 @@ export const projects: Project[] = [
       },
       {
         title: "A dashboard that took 20 seconds",
-        body: "Global dashboard queries, filtered across the whole fleet, took around 20 seconds. Reworking the MongoDB schemas and indexes and tuning the dashboard APIs brought fully filtered results back in under 2 seconds.",
+        body: "Global dashboard queries, filtered across the whole fleet, took around 20 seconds. The filter attributes moved onto the device documents, indexes were rebuilt around the filter combinations people actually use, and the API started sending less with projection, pagination and parallel counts. Fully filtered results now come back in under 2 seconds.",
+        href: "/writing/mongodb-dashboard-20s-to-2s",
       },
     ],
   },
@@ -136,6 +137,8 @@ export const projects: Project[] = [
       { label: "7 backend services", note: "tenant + clinic isolation" },
       { label: "PostgreSQL + MongoDB", note: "transactions" },
     ],
+    flowNote:
+      "One of the seven is a WebSocket chat service; the gateway handles authentication and rate limiting, and proxies socket connections through to it.",
     challenges: [
       {
         title: "Tenants that never see each other",
@@ -143,7 +146,8 @@ export const projects: Project[] = [
       },
       {
         title: "Seven services, one front door",
-        body: "As the sole backend developer, I split the platform into seven backend services coordinated through a centralized API Gateway, so clients talk to one entry point while each service owns its own part of the domain.",
+        body: "As the sole backend developer, I split the platform into seven services by domain, behind one API Gateway. The gateway handles authentication and rate limiting once for everyone and proxies socket connections to the one service that holds them open: real-time chat. Services talk to each other over REST.",
+        href: "/writing/oopchar-seven-services",
       },
       {
         title: "No double bookings",

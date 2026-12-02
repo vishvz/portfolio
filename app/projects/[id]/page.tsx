@@ -123,6 +123,12 @@ export default async function ProjectPage({ params }: Props) {
                 <div key={c.title} className="border-t border-line pt-6">
                   <h3 className="font-display text-xl font-semibold text-fg mb-3">{c.title}</h3>
                   <p className="text-fg-2 leading-relaxed">{c.body}</p>
+                  {c.href && (
+                    <Link href={c.href} className="group mt-3 inline-flex items-center gap-1 min-h-11 text-sm font-medium text-accent">
+                      Read the full story
+                      <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+                    </Link>
+                  )}
                 </div>
               ))}
             </div>

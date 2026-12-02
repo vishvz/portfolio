@@ -15,12 +15,12 @@ export const posts = [
     published: true,
   },
   {
-    slug: 'no-double-bookings-postgres',
-    title: 'No double bookings under concurrent load',
+    slug: 'oopchar-seven-services',
+    title: "Seven services and a socket: Oopchar's backend",
     summary:
-      'Two patients, one slot, the same millisecond. How PostgreSQL transactions keep a multi-tenant booking system honest.',
-    date: '2026-12-01',
-    published: false,
+      'How I split a multi-tenant healthcare backend into seven services behind one API gateway, and why real-time chat got a socket service of its own.',
+    date: '2026-12-02',
+    published: true,
   },
 ];
 
