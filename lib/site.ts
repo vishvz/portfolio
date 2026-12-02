@@ -12,6 +12,12 @@ export const siteUrl = (
 
 export const absoluteUrl = (path = '/') => `${siteUrl}${path === '/' ? '' : path}`;
 
+/**
+ * The name Google shows above results (instead of "Vercel"). Must match the WebSite
+ * JSON-LD name and og:site_name on every page.
+ */
+export const siteName = siteConfig.name;
+
 /** Bump when page content changes; used by the sitemap and structured data. */
 export const contentUpdated = '2026-12-02';
 

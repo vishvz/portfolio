@@ -6,7 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SkipToContent from "@/components/SkipToContent";
 import TrackClicks from "@/components/TrackClicks";
-import { siteUrl, siteDescription } from "@/lib/site";
+import { siteUrl, siteDescription, siteName } from "@/lib/site";
 import { publishedPosts } from "@/content/writing";
 import "./globals.css";
 
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     url: "/",
     title: "Vishvajeetsinh Zala | Full-Stack Software Engineer",
     description: siteDescription,
-    siteName: "Vishvajeetsinh Zala Portfolio",
+    siteName,
   },
   twitter: {
     card: "summary_large_image",

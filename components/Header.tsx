@@ -78,7 +78,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-6">
           <ul className="flex items-center gap-6">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -107,7 +107,7 @@ export default function Header() {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden grid place-items-center size-11 text-fg-2 hover:text-fg"
+          className="lg:hidden grid place-items-center size-11 text-fg-2 hover:text-fg"
           aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-menu"
@@ -139,7 +139,7 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div id="mobile-menu" className="menu-in md:hidden">
+        <div id="mobile-menu" className="menu-in lg:hidden">
           <ul className="px-6 py-2">
             {navLinks.map((link) => (
               <li key={link.href}>

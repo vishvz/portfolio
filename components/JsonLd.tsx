@@ -1,5 +1,5 @@
 import { siteConfig, skillGroups, experience } from '@/data/projects';
-import { siteUrl, personId, siteDescription, contentUpdated } from '@/lib/site';
+import { siteUrl, personId, siteDescription, contentUpdated, siteName } from '@/lib/site';
 
 /** Renders one or more schema.org objects as a JSON-LD script. */
 export function JsonLdScript({ data }: { data: object | object[] }) {
@@ -45,7 +45,8 @@ export default function JsonLd() {
           '@context': 'https://schema.org',
           '@type': 'WebSite',
           '@id': `${siteUrl}/#website`,
-          name: `${siteConfig.name} Portfolio`,
+          name: siteName,
+          alternateName: ['Vishvajeet Zala', 'vishvz'],
           url: siteUrl,
           description: siteDescription,
           author: { '@id': personId },

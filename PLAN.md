@@ -42,4 +42,4 @@ The "Problems worth solving" sections in `data/projects.ts` (`challenges`) use r
 - [ ] Project visuals: anonymized screenshots, if any can be shared.
 - [ ] Share the post on LinkedIn: two or three lines plus the link.
 - [x] (bumped to 2026-12-02 after the case-study edits) Bump `contentUpdated` in `lib/site.ts` whenever page content changes, so the sitemap dates stay accurate.
-- [ ] Delete the unused scaffold files: `git rm public/{file,globe,next,vercel,window}.svg public/og-image.png public/og-image.svg`.
+- [x] Delete the unused scaffold files (done 2026-12-02): `git rm public/{file,globe,next,vercel,window}.svg public/og-image.png public/og-image.svg`.

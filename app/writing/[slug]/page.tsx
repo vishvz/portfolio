@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { publishedPosts } from '@/content/writing';
 import { JsonLdScript } from '@/components/JsonLd';
-import { absoluteUrl, personRef } from '@/lib/site';
+import { absoluteUrl, personRef, siteName } from '@/lib/site';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.summary,
       publishedTime: post.date,
       authors: ['Vishvajeetsinh Zala'],
-      siteName: 'Vishvajeetsinh Zala Portfolio',
+      siteName,
     },
     twitter: { card: 'summary_large_image', title: post.title, description: post.summary },
   };
