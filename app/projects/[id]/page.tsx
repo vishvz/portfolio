@@ -116,7 +116,7 @@ export default async function ProjectPage({ params }: Props) {
         {project.challenges && (
           <section aria-labelledby="problems" className="mb-20">
             <h2 id="problems" className="font-display text-2xl lg:text-3xl font-semibold tracking-tight text-fg mb-8">
-              Problems worth solving
+              Problems I had to solve
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
               {project.challenges.map((c) => (

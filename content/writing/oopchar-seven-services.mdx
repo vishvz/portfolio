@@ -1,20 +1,20 @@
 Oopchar is a multi-tenant healthcare platform. Patients, clinics, hospitals, laboratories and their staff all work in it, and every one of them should only ever see their own data. I was its sole backend developer, which meant every decision about how to split the system was mine to get right, and mine to live with.
 
-I ended up with seven backend services behind one API Gateway. One of the seven is different from the rest: it holds open socket connections for chat. This post is about how that split came together and why it looks the way it does.
+I ended up with seven backend services behind one API Gateway. One of the seven holds open socket connections for chat, and that one shaped more of the design than its size suggests.
 
 ## Why not one service
 
-A healthcare platform covers very different kinds of work. Booking appointments, recording clinical interactions, invoicing and billing are transactional: they have to agree with each other exactly. Chat is a stream of small messages over connections that stay open for as long as someone has the app in front of them. Putting all of that in one process means one deploy for everything, one scaling knob for everything, and one bad day for everything.
+A healthcare platform covers very different kinds of work. Booking appointments, recording clinical interactions, invoicing and billing are transactional: they have to agree with each other exactly. Chat is a stream of small messages over connections that stay open for as long as someone has the app in front of them. In one process, all of that shares a deploy and a scaling knob, and a problem in any part of it is a problem for all of it.
 
 So I split the backend along the lines of the business. Each service owns one part of the domain and the data that belongs to it, rather than one technical layer of every feature.
 
 ## One front door
 
-Clients never talk to the services directly. Every request goes through a centralized API Gateway, and the gateway does the work that would otherwise be copied into all seven services:
+Clients never talk to the services directly. Every request goes through a centralized API Gateway, which does the work that would otherwise be copied into all seven services:
 
-- **Authentication.** The caller's token is checked once, at the edge. A service behind the gateway can trust that the request it receives belongs to a signed-in user.
-- **Rate limiting.** Runaway or abusive clients are throttled before they reach anything that does real work.
-- **Routing, including sockets.** Ordinary requests are routed to the service that owns them, and WebSocket connections are upgraded and proxied through to the chat service. The apps have one address for everything.
+- It checks the caller's token once, at the edge, so a service behind the gateway can trust that a request belongs to a signed-in user.
+- It rate-limits runaway or abusive clients before they reach anything that does real work.
+- It routes ordinary requests to the service that owns them, and upgrades WebSocket connections and proxies them through to the chat service. The apps have one address for everything.
 
 ```text
   apps (patients, clinics, labs, staff)
@@ -25,7 +25,7 @@ Clients never talk to the services directly. Every request goes through a centra
  six REST services     chat (WebSocket)
 ```
 
-Behind the gateway, services talk to each other over plain HTTP REST calls. That keeps every interaction easy to read, easy to test and easy to debug with the same tools as the public API.
+Behind the gateway, services talk to each other over plain HTTP REST calls, so I can read, test and debug them with the same tools as the public API.
 
 ## The service that keeps connections open
 
@@ -37,10 +37,10 @@ Giving chat its own service kept that behaviour away from everything else. Long-
 
 The data layer is mixed by service. The transactional parts of the platform run on PostgreSQL, where transactions keep appointments, clinical interactions, invoicing and billing consistent with each other: they all succeed, or none of them do. Chat runs on MongoDB, where a conversation full of messages fits naturally as documents.
 
-Tenant and clinic isolation lives inside each service. Every service scopes its own reads and writes by tenant and clinic, so a clinic reaches its own patients and records, and nothing else, whichever service answers the request.
+Tenant and clinic isolation lives inside each service. Every service scopes its own reads and writes by tenant and clinic, so a clinic can only reach its own patients and records, whichever service answers the request.
 
 ## What I'd tell someone splitting a backend
 
-- **Split by domain.** Draw service lines around parts of the business, like scheduling, billing or chat, not around technical layers. A service that owns one piece of the domain can change without dragging the others along.
-- **Do cross-cutting work once.** Authentication and rate limiting belong at the gateway. Seven services re-implementing them is seven chances to get them slightly different.
-- **Isolate long-lived connections.** Sockets behave nothing like request and response. Give them their own service, so chat load and chat deploys never touch the APIs that book appointments and send invoices.
+- Draw service lines around parts of the business, like scheduling, billing or chat, instead of around technical layers. A service that owns one piece of the domain can change without dragging the others along.
+- Put authentication and rate limiting at the gateway. Seven services re-implementing them is seven chances to get them slightly different.
+- Give long-lived connections their own service. Sockets behave nothing like request and response, and this way chat load and chat deploys never touch the APIs that book appointments and send invoices.

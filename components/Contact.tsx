@@ -12,8 +12,8 @@ export default function Contact() {
         </h2>
 
         <p className="text-fg-2 text-lg mb-10 max-w-xl">
-          I&apos;m open to full-stack engineering roles, consulting work, and hard technical
-          problems.
+          I&apos;m open to full-stack engineering roles and consulting work, and always happy
+          to hear about a hard technical problem.
         </p>
 
         {/* Email shown as text: not every visitor has a mail client set up */}

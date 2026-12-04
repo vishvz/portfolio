@@ -31,11 +31,11 @@ export const projects: Project[] = [
     tagline: "IoT device management platform for ~20,000 smart street lights",
     seoTitle: "Qbit CMS: IoT Platform for 20k Lights",
     description:
-      "A backend-heavy IoT platform for real-time monitoring and remote control of ~20,000 IoT-enabled smart street-lighting devices.",
+      "An IoT platform for monitoring and remotely controlling ~20,000 smart street lights in real time, with most of the work in the backend.",
     techStack: ["TypeScript", "NestJS", "MongoDB", "MQTT", "Next.js"],
     highlights: [
-      "Architected backend services for real-time monitoring and remote control of ~20,000 devices",
-      "Engineered MQTT telemetry ingestion processing ~50 million messages per day, with validation and deduplication of delayed or duplicate data",
+      "Built backend services for real-time monitoring and remote control of ~20,000 devices",
+      "Built MQTT telemetry ingestion for ~50 million messages per day, with validation and deduplication of delayed or duplicate data",
       "Built two-way device control APIs with command execution tracking and acknowledgment handling",
       "Implemented server-side alarm evaluation for power failures, communication loss, and threshold breaches",
       "Optimized MongoDB schemas and indexes, cutting global dashboard API response from ~20s to under 2s",
@@ -58,7 +58,7 @@ export const projects: Project[] = [
       },
       {
         title: "Knowing a command actually ran",
-        body: "Switching a street light from a dashboard is only useful if the operator knows it happened. Every command is tracked from the moment it is sent until the device acknowledges it, so its status is visible instead of assumed.",
+        body: "Switching a street light from a dashboard is only useful if the operator knows it happened. Every command is tracked from the moment it is sent until the device acknowledges it, so the operator can see whether it ran.",
       },
       {
         title: "Alarms evaluated on the server",
@@ -74,7 +74,7 @@ export const projects: Project[] = [
   {
     id: "zenabook",
     name: "Zenabook",
-    tagline: "AI-powered multi-tenant accounting SaaS platform",
+    tagline: "Multi-tenant accounting SaaS with an AI bookkeeping service",
     seoTitle: "Zenabook: AI Accounting SaaS",
     description:
       "A multi-tenant SaaS accounting platform where accounting firms onboard clients and run their books through staff workflows, assisted by an AI service.",
@@ -142,7 +142,7 @@ export const projects: Project[] = [
     challenges: [
       {
         title: "Tenants that never see each other",
-        body: "Hospitals, clinics and labs share one platform, so data is isolated at both the tenant and the clinic level. A clinic reaches its own patients and records, and nothing else.",
+        body: "Hospitals, clinics and labs share one platform, so data is isolated at both the tenant and the clinic level. A clinic can only reach its own patients and records.",
       },
       {
         title: "Seven services, one front door",
@@ -197,7 +197,7 @@ export const projects: Project[] = [
       },
       {
         title: "Chat on one side, SMS on the other",
-        body: "Clinic staff chat from the desktop app while patients simply get and reply to text messages. Twilio Conversations bridges the two, and SMS usage is billed per clinic.",
+        body: "Clinic staff chat from the desktop app while patients get and reply to text messages. Twilio Conversations bridges the two, and SMS usage is billed per clinic.",
       },
       {
         title: "Calendars that stay in sync",
@@ -236,7 +236,7 @@ export const experience = [
     points: [
       "Build and maintain production web apps in TypeScript, NestJS, Next.js and React across multiple client domains.",
       "Design REST APIs over MongoDB and PostgreSQL, and run services on AWS EC2, S3 and RDS.",
-      "Cut response times on key queries from ~4–5 s to under 500 ms by tuning backend services and database queries.",
+      "Cut response times on the main queries from ~4–5 s to under 500 ms by tuning backend services and database queries.",
     ],
   },
 ];

@@ -10,8 +10,8 @@ export default function Projects() {
           Selected systems I&apos;ve built.
         </h2>
         <p className="text-fg-2 text-lg mb-12 max-w-2xl">
-          Client products I built at Netpair Infotech. Open any project for its architecture and
-          the problems worth solving.
+          Client products I built at Netpair Infotech. Each project page shows the architecture and
+          the problems I had to solve.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {projects.map((project, index) => (
